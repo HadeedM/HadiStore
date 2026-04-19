@@ -1,0 +1,611 @@
+/* ShopStyles.css */
+/* Unique classnames to avoid conflicts */
+
+.shopifyContainer {
+  max-width: 1600px;
+  margin: 0 auto;
+  background: #f9fafc;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========== HERO SECTION (Unique styles) ========== */
+.heroVortexSection {
+  position: relative;
+  background: linear-gradient(135deg, #0b2b40 0%, #1a4a6f 100%);
+  padding: 3rem 2rem 4rem;
+  border-radius: 0 0 2.5rem 2.5rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.heroOverlayGradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.heroContentBlock {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  margin-bottom: 2.5rem;
+}
+
+.heroMainTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.heroSubText {
+  font-size: 1.2rem;
+  opacity: 0.92;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.heroCtaButton {
+  background: #ffb347;
+  border: none;
+  padding: 0.9rem 2.2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  color: #1e2a3a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.heroCtaButton:hover {
+  background: #ffa01e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.heroStatsRow {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.heroStatItem {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  padding: 0.7rem 1.4rem;
+  border-radius: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 500;
+  color: white;
+  gap: 0.2rem;
+}
+
+.statNumber {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ========== DEALS BANNERS (top row) ========== */
+.dealStripBanners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dealBannerCard {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  border-left: 5px solid;
+}
+
+.flashDeal { border-left-color: #f97316; background: #fff7ed; }
+.memberDeal { border-left-color: #8b5cf6; background: #f5f3ff; }
+.comboDeal { border-left-color: #10b981; background: #ecfdf5; }
+
+.dealEmoji {
+  font-size: 2.2rem;
+}
+
+.dealTextGroup h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dealTextGroup p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.dealBadge {
+  margin-left: auto;
+  background: rgba(0,0,0,0.05);
+  padding: 0.25rem 0.7rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ========== LAYOUT: SIDEBAR + PRODUCTS ========== */
+.shopLayoutGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 0 1.5rem 2rem;
+}
+
+.filterSidebarPanel {
+  flex: 0 0 260px;
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+}
+
+.filterSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.filterSectionHeader h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.resetFiltersBtn {
+  background: none;
+  border: none;
+  color: #f97316;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filterGroup {
+  margin-bottom: 1.8rem;
+}
+
+.filterGroup h4 {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.filterOptionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filterLabelItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.priceSliderCustom {
+  width: 100%;
+  margin: 0.5rem 0;
+  accent-color: #f97316;
+}
+
+.priceRangeMarks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #6c757d;
+  padding: 0 0.2rem;
+}
+
+.toggleDealsLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sortSelectBox {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 0.9rem;
+}
+
+/* ========== PRODUCTS MAIN ZONE ========== */
+.productsMainZone {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* Center Banner (unique styling) */
+.centerBannerElite {
+  background: linear-gradient(120deg, #2d2f36 0%, #1a1c23 100%);
+  border-radius: 1.5rem;
+  padding: 1.4rem 2rem;
+  margin-bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.centerBannerContent .centerTagline {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: #facc15;
+  color: #1e293b;
+  padding: 0.2rem 0.8rem;
+  border-radius: 30px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.centerBannerContent h2 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.8rem;
+}
+
+.centerBannerContent p {
+  opacity: 0.85;
+  margin-bottom: 1rem;
+}
+
+.centerBannerBtn {
+  background: #facc15;
+  border: none;
+  padding: 0.5rem 1.3rem;
+  border-radius: 40px;
+  font-weight: bold;
+  color: #1e293b;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.centerBannerEmoji {
+  font-size: 3.5rem;
+  opacity: 0.8;
+}
+
+.productResultBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.productCountInfo {
+  font-weight: 500;
+  background: #eef2ff;
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+}
+
+.dealsActiveBadge {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.2rem 0.8rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+/* Products Grid */
+.productsGridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.8rem;
+}
+
+.productCardModern {
+  background: white;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  position: relative;
+  border: 1px solid #f0f0f0;
+}
+
+.productCardModern:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+}
+
+.dealRibbon {
+  position: absolute;
+  top: 12px;
+  left: -28px;
+  background: #e11d48;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.2rem 2rem;
+  transform: rotate(-45deg);
+  width: 110px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.productImageEmoji {
+  font-size: 4rem;
+  text-align: center;
+  padding: 1.2rem 0 0.5rem;
+  background: #faf9fe;
+}
+
+.productDetailsPanel {
+  padding: 1rem 1rem 1.2rem;
+}
+
+.productNameTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.productCategoryMeta {
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-bottom: 0.6rem;
+}
+
+.priceRatingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.priceWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.currentPrice {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.oldPriceStrike {
+  font-size: 0.7rem;
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.ratingStars {
+  background: #fef3c7;
+  padding: 0.2rem 0.5rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.addToCartQuickBtn {
+  width: 100%;
+  background: #1e293b;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 2rem;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.addToCartQuickBtn:hover {
+  background: #f97316;
+  color: white;
+}
+
+.emptyProductsMessage {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background: #f1f5f9;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+/* Bottom Deals Promo */
+.bottomDealsPromo {
+  background: #0f172a;
+  color: #facc15;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  border-radius: 2rem 2rem 0 0;
+}
+
+.bottomPromoText strong {
+  color: white;
+}
+
+/* Responsive tweaks */
+@media (max-width: 800px) {
+  .shopLayoutGrid {
+    flex-direction: column;
+  }
+  .filterSidebarPanel {
+    position: static;
+    width: auto;
+  }
+  .heroMainTitle {
+    font-size: 2.2rem;
+  }
+  .centerBannerElite {
+    flex-direction: column;
+    text-align: center;
+  }
+  .dealStripBanners {
+    flex-direction: column;
+  }
+}
+
+
+
+/* ShopStyles.css - Add these pagination styles to existing CSS */
+
+/* ========== PAGINATION STYLES ========== */
+.paginationWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.pageNavButton {
+  background: #1e293b;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.pageNavButton:hover:not(:disabled) {
+  background: #f97316;
+  transform: translateY(-2px);
+}
+
+.pageNavButton:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pageNumbersContainer {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pageNumberButton {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pageNumberButton:hover:not(.dotsButton) {
+  background: #f97316;
+  color: white;
+  border-color: #f97316;
+}
+
+.pageNumberButton.activePage {
+  background: #f97316;
+  color: white;
+  border-color: #f97316;
+  box-shadow: 0 4px 10px rgba(249,115,22,0.3);
+}
+
+.dotsButton {
+  background: transparent;
+  border: none;
+  cursor: default;
+  color: #64748b;
+}
+
+.dotsButton:hover {
+  background: transparent;
+  color: #64748b;
+}
+
+/* Responsive pagination */
+@media (max-width: 640px) {
+  .paginationWrapper {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .pageNumbersContainer {
+    order: 2;
+  }
+  
+  .pageNavButton:first-child {
+    order: 1;
+  }
+  
+  .pageNavButton:last-child {
+    order: 3;
+  }
+  
+  .pageNumberButton {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Keep existing styles from previous CSS file */
+/* (Include all the hero, deals banners, sidebar, product card styles from previous response) */
